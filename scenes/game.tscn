@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b1vlnrf2p3npr"]
+
+[ext_resource type="Script" uid="uid://80jtgxg8ilyd" path="res://scripts/board_controller.gd" id="1_uwrxv"]
+[ext_resource type="Resource" uid="uid://bfrroggsf7sw0" path="res://resources/game_rules/basic.tres" id="2_yqjtg"]
+
+[sub_resource type="Environment" id="Environment_njhdm"]
+
+[node name="game" type="Node3D" unique_id=662579845]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=755528483]
+environment = SubResource("Environment_njhdm")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1282338819]
+transform = Transform3D(1, 0, 0, 0, 0.9462792, 0.32335067, 0, -0.32335067, 0.9462792, 0, 1.2337717, 2.306724)
+
+[node name="BoardController" type="Node" parent="." unique_id=1769432342]
+script = ExtResource("1_uwrxv")
+rules = ExtResource("2_yqjtg")
+metadata/_custom_type_script = "uid://80jtgxg8ilyd"
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=106722737]
