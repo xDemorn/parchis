@@ -2,9 +2,6 @@
 extends Node3D
 class_name Pawn
 
-@export var color: EColor = EColor.NotAssigned
-@export var boardPosition: int = -1
-
 enum EColor {
 	NotAssigned,
 	Red,
@@ -13,9 +10,14 @@ enum EColor {
 	Green
 }
 
+@export var color: EColor = EColor.NotAssigned
+@export var boardPosition: int = -1
+	
+var current_position: Vector3
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	current_position = Vector3(-1, -1, -1)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

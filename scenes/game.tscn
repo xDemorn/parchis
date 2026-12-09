@@ -1,21 +1,91 @@
 [gd_scene format=3 uid="uid://b1vlnrf2p3npr"]
 
+[ext_resource type="Script" uid="uid://cppkkai476vc6" path="res://scripts/game.gd" id="1_u5sy4"]
 [ext_resource type="Script" uid="uid://80jtgxg8ilyd" path="res://scripts/board_controller.gd" id="1_uwrxv"]
 [ext_resource type="Resource" uid="uid://bfrroggsf7sw0" path="res://resources/game_rules/basic.tres" id="2_yqjtg"]
+[ext_resource type="Resource" uid="uid://bg2l2fh5tx0x" path="res://resources/teams/red.tres" id="3_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://buvfsiq4r1ofd" path="res://models/board.glb" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://xwl5vyxrjnxk" path="res://scenes/pawn.tscn" id="3_p57ef"]
+[ext_resource type="Script" uid="uid://dtoj2ww85u1w5" path="res://scripts/hud.gd" id="4_iywne"]
 
 [sub_resource type="Environment" id="Environment_njhdm"]
 
 [node name="game" type="Node3D" unique_id=662579845]
+script = ExtResource("1_u5sy4")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=755528483]
+[node name="world" type="Node" parent="." unique_id=1034009086]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="world" unique_id=755528483]
 environment = SubResource("Environment_njhdm")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1282338819]
-transform = Transform3D(1, 0, 0, 0, 0.9462792, 0.32335067, 0, -0.32335067, 0.9462792, 0, 1.2337717, 2.306724)
+[node name="Camera3D" type="Camera3D" parent="world" unique_id=1282338819]
+transform = Transform3D(0.6790167, -0.23737907, 0.6946852, 0, 0.9462792, 0.3233506, -0.7341229, -0.21956046, 0.6425394, 6.780215, 2.4375684, 7.0670514)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="world" unique_id=1882932030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.1073093, 0)
+omni_range = 10.014733
+
+[node name="pawns" type="Node" parent="." unique_id=1650546456]
+unique_name_in_owner = true
 
 [node name="BoardController" type="Node" parent="." unique_id=1769432342]
+unique_name_in_owner = true
 script = ExtResource("1_uwrxv")
 rules = ExtResource("2_yqjtg")
+pawn_scene = ExtResource("3_p57ef")
+red_team = ExtResource("3_lbhrr")
 metadata/_custom_type_script = "uid://80jtgxg8ilyd"
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=106722737]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=106722737 node_paths=PackedStringArray("team_container")]
+script = ExtResource("4_iywne")
+team_container = NodePath("CenterContainer/VBoxContainer")
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD" unique_id=1636695839]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/CenterContainer" unique_id=31624384]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/CenterContainer/VBoxContainer" unique_id=170888762]
+layout_mode = 2
+text = "Select your team"
+
+[node name="btn_yellow" type="Button" parent="HUD/CenterContainer/VBoxContainer" unique_id=558534689]
+layout_mode = 2
+text = "yellow"
+
+[node name="btn_blue" type="Button" parent="HUD/CenterContainer/VBoxContainer" unique_id=1626522752]
+layout_mode = 2
+text = "blue"
+
+[node name="btn_red" type="Button" parent="HUD/CenterContainer/VBoxContainer" unique_id=1445655638]
+layout_mode = 2
+text = "red"
+
+[node name="btn_green" type="Button" parent="HUD/CenterContainer/VBoxContainer" unique_id=70187160]
+layout_mode = 2
+text = "green"
+
+[node name="btn_throw_dice" type="Button" parent="HUD" unique_id=339205865]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -103.0
+offset_top = -43.0
+offset_right = -13.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "throw dice"
+
+[node name="board" parent="." unique_id=941260836 instance=ExtResource("3_lnu2h")]
+transform = Transform3D(-0.99999994, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -0.99999994, 0, 0, 0)
+
+[connection signal="pressed" from="HUD/CenterContainer/VBoxContainer/btn_red" to="HUD" method="_on_btn_red_pressed"]
+[connection signal="pressed" from="HUD/btn_throw_dice" to="HUD" method="_on_btn_throw_dice_pressed"]

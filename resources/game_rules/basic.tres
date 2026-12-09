@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="GameRules" format=3 uid="uid://bfrroggsf7sw0"]
 
-[ext_resource type="Script" uid="uid://b63e05wou3bfi" path="res://scripts/game_rules.gd" id="1_q76ys"]
+[ext_resource type="Script" uid="uid://b63e05wou3bfi" path="res://scripts/resources/game_rules.gd" id="1_o3wj3"]
 
 [resource]
-script = ExtResource("1_q76ys")
+script = ExtResource("1_o3wj3")
 metadata/_custom_type_script = "uid://b63e05wou3bfi"
