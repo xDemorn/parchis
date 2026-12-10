@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/board_builder/board_builder_window.gd" id="1_window"]
+[ext_resource type="Script" path="res://addons/board_builder/board_grid.gd" id="2_grid"]
+
+[node name="BoardBuilderWindow" type="Window"]
+title = "Board Builder"
+initial_position = 2
+size = Vector2i(600, 780)
+min_size = Vector2i(600, 780)
+visible = false
+script = ExtResource("1_window")
+
+[node name="Layout" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Header" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "11 x 11 grid  ·  (0, 0) at the center"
+
+[node name="SelectedCount" type="Label" parent="Layout/Header"]
+layout_mode = 2
+text = "0 cells selected"
+
+[node name="GridCenter" type="CenterContainer" parent="Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Grid" type="Control" parent="Layout/GridCenter"]
+custom_minimum_size = Vector2(528, 528)
+layout_mode = 2
+script = ExtResource("2_grid")
+
+[node name="OutputLabel" type="Label" parent="Layout"]
+layout_mode = 2
+text = "Marked coordinates (GDScript array of Vector3i, ready to copy)"
+
+[node name="Output" type="TextEdit" parent="Layout"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+placeholder_text = "Click cells in the grid to add their coordinates"
+
+[node name="Footer" type="HBoxContainer" parent="Layout"]
+layout_mode = 2
+
+[node name="HoverLabel" type="Label" parent="Layout/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hover: –"
+
+[node name="LayerLabel" type="Label" parent="Layout/Footer"]
+layout_mode = 2
+text = "Layer (z):"
+
+[node name="LayerSpin" type="SpinBox" parent="Layout/Footer"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+min_value = -10.0
+max_value = 10.0
+value = 0.0
+
+[node name="ClearButton" type="Button" parent="Layout/Footer"]
+layout_mode = 2
+text = "Clear layer"
+
+[node name="ClearAllButton" type="Button" parent="Layout/Footer"]
+layout_mode = 2
+text = "Clear all"
+
+[node name="CopyButton" type="Button" parent="Layout/Footer"]
+layout_mode = 2
+text = "Copy coordinates"
