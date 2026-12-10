@@ -37,7 +37,7 @@ func _on_layer_changed(layer: float) -> void:
 
 func _on_cell_hovered(coordinate: Vector3i) -> void:
 	if coordinate == Grid.INVALID:
-		_hover_label.text = "Hover: –"
+		_hover_label.text = "Hover: -"
 	else:
 		_hover_label.text = "Hover: (%d, %d, %d)" % [coordinate.x, coordinate.z, coordinate.y]
 
