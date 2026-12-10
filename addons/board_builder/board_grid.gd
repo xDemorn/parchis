@@ -24,6 +24,12 @@ const SELECTED_COLOR := Color(0.24, 0.55, 0.80)
 const OTHER_LAYER_COLOR := Color(0.95, 0.72, 0.30, 0.55)
 const HOVER_COLOR := Color(1.0, 1.0, 1.0)
 
+# teams colors
+const RED_COLOR := Color(0.8, 0.2, 0.2)
+const GREEN_COLOR := Color(0.2, 0.8, 0.2)
+const YELLOW_COLOR := Color(0.8, 0.8, 0.2)
+const BLUE_COLOR := Color(0.2, 0.2, 0.8)
+
 var _selected: Dictionary = {}
 var _hovered := INVALID
 var _layer := 0
@@ -71,9 +77,22 @@ func _draw() -> void:
 			var cell := Rect2(origin, Vector2(CELL_SIZE, CELL_SIZE))
 			var coordinate := Vector3i(gx - HALF, gy - HALF, _layer)
 
-			var color := EVEN_COLOR if (gx + gy) % 2 == 0 else ODD_COLOR
-			if coordinate.x == 0 and coordinate.y == 0:
+			var _x = coordinate.x
+			var _y = coordinate.y
+
+			var color := EVEN_COLOR
+			if (gx + gy) % 2 == 1:
+				color = ODD_COLOR
+			if _x == 0 and _y == 0:
 				color = CENTER_COLOR
+			if _x == 0 and _y < 0 and _y > -5 or _x == 1 and _y == -5 or _x >= 4 and _x <= 5 and _y <= -4 and _y >= -5:
+				color = RED_COLOR
+			if _x == 0 and _y > 0 and _y < 5 or _x == -1 and _y == 5 or _x >= -5 and _x <= -4 and _y >= 4 and _y <= 5:
+				color = GREEN_COLOR
+			if _x < 0 and _y == 0 and _x > -5 or _x == -5 and _y == -1 or _x >= -5 and _x <= -4 and _y <= -4 and _y >= -5:
+				color = YELLOW_COLOR
+			if _x > 0 and _y == 0 and _x < 5 or _x == 5 and _y == 1 or _x >= 4 and _x <= 5 and _y >= 4 and _y <= 5:
+				color = BLUE_COLOR
 			if _selected.has(coordinate):
 				color = SELECTED_COLOR
 			draw_rect(cell, color)
