@@ -88,11 +88,11 @@ func _draw() -> void:
 			if _x == 0 and _y < 0 and _y > -5 or _x == 1 and _y == -5 or _x >= 4 and _x <= 5 and _y <= -4 and _y >= -5:
 				color = RED_COLOR
 			if _x == 0 and _y > 0 and _y < 5 or _x == -1 and _y == 5 or _x >= -5 and _x <= -4 and _y >= 4 and _y <= 5:
-				color = GREEN_COLOR
-			if _x < 0 and _y == 0 and _x > -5 or _x == -5 and _y == -1 or _x >= -5 and _x <= -4 and _y <= -4 and _y >= -5:
 				color = YELLOW_COLOR
-			if _x > 0 and _y == 0 and _x < 5 or _x == 5 and _y == 1 or _x >= 4 and _x <= 5 and _y >= 4 and _y <= 5:
+			if _x < 0 and _y == 0 and _x > -5 or _x == -5 and _y == -1 or _x >= -5 and _x <= -4 and _y <= -4 and _y >= -5:
 				color = BLUE_COLOR
+			if _x > 0 and _y == 0 and _x < 5 or _x == 5 and _y == 1 or _x >= 4 and _x <= 5 and _y >= 4 and _y <= 5:
+				color = GREEN_COLOR
 			if _selected.has(coordinate):
 				color = SELECTED_COLOR
 			draw_rect(cell, color)
