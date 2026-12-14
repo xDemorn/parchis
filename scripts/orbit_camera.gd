@@ -16,7 +16,7 @@ var pitch := deg_to_rad(-20.0)  # negative = camera sits above the target
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Hold right mouse button and drag to orbit
-	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE):
+	if event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
 		yaw -= event.relative.x * rotate_speed
 		pitch = clampf(pitch - event.relative.y * rotate_speed,
 				deg_to_rad(min_pitch_deg), deg_to_rad(max_pitch_deg))

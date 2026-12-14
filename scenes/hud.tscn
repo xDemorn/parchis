@@ -2,9 +2,25 @@
 
 [ext_resource type="Script" uid="uid://dtoj2ww85u1w5" path="res://scripts/hud.gd" id="1_ahhtf"]
 
-[node name="Hud" type="CanvasLayer" unique_id=172422310 node_paths=PackedStringArray("team_container")]
+[sub_resource type="LabelSettings" id="LabelSettings_njhdm"]
+font_size = 24
+
+[node name="Hud" type="CanvasLayer" unique_id=172422310 node_paths=PackedStringArray("team_container", "btn_play")]
 script = ExtResource("1_ahhtf")
 team_container = NodePath("CenterContainer/VBoxContainer")
+btn_play = NodePath("CenterContainer/VBoxContainer/btn_play")
+
+[node name="Label" type="Label" parent="." unique_id=1144624686]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -55.5
+offset_right = 55.5
+offset_bottom = 34.0
+grow_horizontal = 2
+text = "Turn: Red"
+label_settings = SubResource("LabelSettings_njhdm")
+horizontal_alignment = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=963399972]
 anchors_preset = 15
@@ -18,23 +34,67 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1711713932]
 layout_mode = 2
-text = "Select your team"
+text = "Select what team you want to play as"
 
-[node name="btn_yellow" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2088128091]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=177685168]
 layout_mode = 2
-text = "yellow"
 
-[node name="btn_blue" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2077828456]
+[node name="btn_red" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1352935007]
 layout_mode = 2
-text = "blue"
-
-[node name="btn_red" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1352935007]
-layout_mode = 2
+size_flags_horizontal = 3
 text = "red"
 
-[node name="btn_green" type="Button" parent="CenterContainer/VBoxContainer" unique_id=298854023]
+[node name="check_red" type="CheckButton" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=1652389934]
 layout_mode = 2
+tooltip_text = "Set this team as an active team?"
+button_pressed = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1833290720]
+layout_mode = 2
+
+[node name="btn_green" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer2" unique_id=298854023]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "green"
+
+[node name="check_green" type="CheckButton" parent="CenterContainer/VBoxContainer/HBoxContainer2" unique_id=1337983471]
+layout_mode = 2
+tooltip_text = "Set this team as an active team?"
+button_pressed = true
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=408816478]
+layout_mode = 2
+
+[node name="btn_yellow" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer3" unique_id=2088128091]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "yellow"
+
+[node name="check_yellow" type="CheckButton" parent="CenterContainer/VBoxContainer/HBoxContainer3" unique_id=1686126776]
+layout_mode = 2
+tooltip_text = "Set this team as an active team?"
+button_pressed = true
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1581710459]
+layout_mode = 2
+
+[node name="btn_blue" type="Button" parent="CenterContainer/VBoxContainer/HBoxContainer4" unique_id=2077828456]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "blue"
+
+[node name="check_blue" type="CheckButton" parent="CenterContainer/VBoxContainer/HBoxContainer4" unique_id=371778913]
+layout_mode = 2
+tooltip_text = "Set this team as an active team?"
+button_pressed = true
+
+[node name="HSeparator" type="HSeparator" parent="CenterContainer/VBoxContainer" unique_id=597698219]
+layout_mode = 2
+
+[node name="btn_play" type="Button" parent="CenterContainer/VBoxContainer" unique_id=446085783]
+layout_mode = 2
+disabled = true
+text = "PLAY"
 
 [node name="btn_throw_dice" type="Button" parent="." unique_id=240641219]
 anchors_preset = 3
@@ -48,9 +108,16 @@ offset_right = -13.0
 offset_bottom = -12.0
 grow_horizontal = 0
 grow_vertical = 0
+disabled = true
 text = "throw dice"
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/btn_yellow" to="." method="_on_btn_yellow_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/btn_blue" to="." method="_on_btn_blue_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/btn_red" to="." method="_on_btn_red_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/btn_green" to="." method="_on_btn_green_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/btn_red" to="." method="_on_btn_red_pressed"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/HBoxContainer/check_red" to="." method="_on_check_red_toggled"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer2/btn_green" to="." method="_on_btn_green_pressed"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/HBoxContainer2/check_green" to="." method="_on_check_green_toggled"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer3/btn_yellow" to="." method="_on_btn_yellow_pressed"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/HBoxContainer3/check_yellow" to="." method="_on_check_yellow_toggled"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer4/btn_blue" to="." method="_on_btn_blue_pressed"]
+[connection signal="toggled" from="CenterContainer/VBoxContainer/HBoxContainer4/check_blue" to="." method="_on_check_blue_toggled"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/btn_play" to="." method="_on_btn_play_pressed"]
+[connection signal="pressed" from="btn_throw_dice" to="." method="_on_btn_throw_dice_pressed"]

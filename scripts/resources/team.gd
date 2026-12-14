@@ -7,6 +7,8 @@ enum TeamColor {
 	Yellow,
 	Blue
 }
+	
+var team_names: Array[String] = ["red", "green", "yellow", "blue"]
 
 @export_category("Basic")
 @export var id: int = 0
@@ -16,3 +18,6 @@ enum TeamColor {
 @export_category("Pawn positions")
 @export var spawn_pos: Vector3
 @export var positions: Array[Vector3] = []
+
+func convert_name() -> String:
+	return team_names[name]
