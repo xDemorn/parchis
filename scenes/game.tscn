@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://xwl5vyxrjnxk" path="res://scenes/pawn.tscn" id="3_p57ef"]
 [ext_resource type="Resource" uid="uid://c7b3ebqaifg1v" path="res://resources/teams/green.tres" id="8_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://c1im1hdc5ta5q" path="res://scenes/hud.tscn" id="8_gee14"]
+[ext_resource type="Resource" uid="uid://cl5as84phmpe4" path="res://resources/teams/yellow.tres" id="9_dinhu"]
+[ext_resource type="Resource" uid="uid://hheip2apv5od" path="res://resources/teams/blue.tres" id="10_kvuet"]
+[ext_resource type="Material" uid="uid://cwed1bdgij2f1" path="res://resources/shaders/pawn_hover.tres" id="10_vtaks"]
 
 [sub_resource type="Environment" id="Environment_njhdm"]
 
@@ -44,10 +47,16 @@ rules = ExtResource("2_yqjtg")
 pawn_scene = ExtResource("3_p57ef")
 red_team = ExtResource("3_lbhrr")
 green_team = ExtResource("8_0tnpc")
+yellow_team = ExtResource("9_dinhu")
+blue_team = ExtResource("10_kvuet")
 metadata/_custom_type_script = "uid://80jtgxg8ilyd"
 
 [node name="Hud" parent="." unique_id=172422310 node_paths=PackedStringArray("board_controller") instance=ExtResource("8_gee14")]
 board_controller = NodePath("../BoardController")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1680949676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 1)
+material = ExtResource("10_vtaks")
 
 [connection signal="move_pawn" from="BoardController" to="." method="_on_board_controller_move_pawn"]
 [connection signal="spawn_pawn" from="BoardController" to="." method="_on_board_controller_spawn_pawn"]

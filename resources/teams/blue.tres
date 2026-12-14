@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Team" format=3 uid="uid://hheip2apv5od"]
+
+[ext_resource type="Script" uid="uid://bjhymmklxpfmk" path="res://scripts/resources/team.gd" id="1_fnkeo"]
+
+[resource]
+script = ExtResource("1_fnkeo")
+path = Array[Vector3]([Vector3(-5, 0, -1), Vector3(-4, 0, -1), Vector3(-3, 0, -1), Vector3(-2, 0, -1), Vector3(-1, 0, -1), Vector3(-1, 0, -2), Vector3(-1, 0, -3), Vector3(-1, 0, -4), Vector3(-1, 0, -5), Vector3(0, 0, -5), Vector3(1, 0, -5), Vector3(1, 0, -4), Vector3(1, 0, -3), Vector3(1, 0, -2), Vector3(1, 0, -1), Vector3(2, 0, -1), Vector3(3, 0, -1), Vector3(4, 0, -1), Vector3(5, 0, -1), Vector3(5, 0, 0), Vector3(5, 0, 1), Vector3(4, 0, 1), Vector3(3, 0, 1), Vector3(2, 0, 1), Vector3(1, 0, 1), Vector3(1, 0, 2), Vector3(1, 0, 3), Vector3(1, 0, 4), Vector3(1, 0, 5), Vector3(0, 0, 5), Vector3(-1, 0, 5), Vector3(-1, 0, 4), Vector3(-1, 0, 3), Vector3(-1, 0, 2), Vector3(-1, 0, 1), Vector3(-2, 0, 1), Vector3(-3, 0, 1), Vector3(-4, 0, 1), Vector3(-5, 0, 1), Vector3(-5, 0, 0), Vector3(-4, 0, 0), Vector3(-3, 0, 0), Vector3(-2, 0, 0), Vector3(-1, 0, 0)])
+spawn_pos = Vector3(-5, 0, -1)
+positions = Array[Vector3]([Vector3(-4, 0, -4), Vector3(-5, 0, -4), Vector3(-4, 0, -5), Vector3(-5, 0, -5)])
+metadata/_custom_type_script = "uid://bjhymmklxpfmk"
