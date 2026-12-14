@@ -5,10 +5,9 @@ const Grid := preload("res://addons/board_builder/board_grid.gd")
 
 @onready var _grid: Grid = $Layout/GridCenter/Grid
 @onready var _selected_label: Label = $Layout/Header/SelectedCount
-@onready var _layer_spin: SpinBox = $Layout/Footer/LayerSpin
 @onready var _hover_label: Label = $Layout/Footer/HoverLabel
+@onready var _rotate_button: Button = $Layout/Footer/RotateButton
 @onready var _clear_button: Button = $Layout/Footer/ClearButton
-@onready var _clear_all_button: Button = $Layout/Footer/ClearAllButton
 @onready var _copy_button: Button = $Layout/Footer/CopyButton
 @onready var _output: TextEdit = $Layout/Output
 
@@ -18,34 +17,32 @@ func _ready() -> void:
 	close_requested.connect(hide)
 	_grid.selection_changed.connect(_on_selection_changed)
 	_grid.cell_hovered.connect(_on_cell_hovered)
-	_layer_spin.value_changed.connect(_on_layer_changed)
-	_clear_button.pressed.connect(_grid.clear_layer)
-	_clear_all_button.pressed.connect(_grid.clear_selection)
+	_rotate_button.pressed.connect(_grid.rotate_selection_clockwise)
+	_clear_button.pressed.connect(_grid.clear_selection)
 	_copy_button.pressed.connect(_copy_coordinates)
 	_refresh_output()
 
 
-func _on_selection_changed(coordinates: Array[Vector3i]) -> void:
+func _on_selection_changed(coordinates: Array[Vector3]) -> void:
 	var amount := coordinates.size()
 	_selected_label.text = "%d cell%s selected" % [amount, "" if amount == 1 else "s"]
 	_refresh_output()
 
 
-func _on_layer_changed(layer: float) -> void:
-	_grid.set_layer(int(layer))
-
-
-func _on_cell_hovered(coordinate: Vector3i) -> void:
+func _on_cell_hovered(coordinate: Vector3) -> void:
 	if coordinate == Grid.INVALID:
-		_hover_label.text = "Hover: -"
+		_hover_label.text = "Hover: –"
 	else:
-		_hover_label.text = "Hover: (%d, %d, %d)" % [coordinate.x, coordinate.z, coordinate.y]
+		_hover_label.text = "Hover: (%d, %d, %d)" % [
+				int(coordinate.x), int(coordinate.z), int(coordinate.y)]
 
 
 func _refresh_output() -> void:
 	var parts: PackedStringArray = []
-	for coordinate: Vector3i in _grid.selected_coordinates():
-		parts.append("Vector3(%d, %d, %d)" % [coordinate.x, coordinate.z, coordinate.y])
+	for coordinate: Vector3 in _grid.selected_coordinates():
+		# Grid (x, y) maps to world (x, 0, y), matching the 3D board in the scene.
+		parts.append("Vector3(%d, %d, %d)" % [
+				int(coordinate.x), int(coordinate.z), int(coordinate.y)])
 	_output.text = "[%s]" % ", ".join(parts)
 
 

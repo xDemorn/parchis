@@ -46,7 +46,7 @@ script = ExtResource("2_grid")
 
 [node name="OutputLabel" type="Label" parent="Layout"]
 layout_mode = 2
-text = "Marked coordinates (GDScript array of Vector3i, ready to copy)"
+text = "Marked path (GDScript array of Vector3, in click order)"
 
 [node name="Output" type="TextEdit" parent="Layout"]
 custom_minimum_size = Vector2(0, 72)
@@ -61,24 +61,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Hover: –"
 
-[node name="LayerLabel" type="Label" parent="Layout/Footer"]
+[node name="RotateButton" type="Button" parent="Layout/Footer"]
 layout_mode = 2
-text = "Layer (z):"
-
-[node name="LayerSpin" type="SpinBox" parent="Layout/Footer"]
-custom_minimum_size = Vector2(90, 0)
-layout_mode = 2
-min_value = -10.0
-max_value = 10.0
-value = 0.0
+tooltip_text = "Rotate all marked cells 90 degrees clockwise around (0, 0)"
+text = "Rotate clockwise"
 
 [node name="ClearButton" type="Button" parent="Layout/Footer"]
 layout_mode = 2
-text = "Clear layer"
-
-[node name="ClearAllButton" type="Button" parent="Layout/Footer"]
-layout_mode = 2
-text = "Clear all"
+text = "Clear"
 
 [node name="CopyButton" type="Button" parent="Layout/Footer"]
 layout_mode = 2
