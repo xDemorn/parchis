@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c7tbmkmq3o88m" path="res://scripts/pawn.gd" id="1_bab8k"]
 [ext_resource type="Material" uid="uid://cwed1bdgij2f1" path="res://resources/shaders/pawn_hover.tres" id="2_ccfo0"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_06olt"]
+[ext_resource type="Material" uid="uid://b4b4dikrnh1dv" path="res://resources/shaders/pawn.tres" id="3_eqwak"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_hbrr7"]
 _surfaces = [{
@@ -26,7 +25,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
-"material": SubResource("StandardMaterial3D_06olt"),
+"material": ExtResource("3_eqwak"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,

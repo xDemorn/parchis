@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b4b4dikrnh1dv"]
+
+[ext_resource type="Shader" uid="uid://b27ev5q0vqg5s" path="res://shaders/pawn.gdshader" id="1_s44e4"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_s44e4")
+shader_parameter/roughness = 0.5
