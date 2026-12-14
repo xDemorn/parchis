@@ -45,7 +45,7 @@ func _on_cell_hovered(coordinate: Vector3i) -> void:
 func _refresh_output() -> void:
 	var parts: PackedStringArray = []
 	for coordinate: Vector3i in _grid.selected_coordinates():
-		parts.append("Vector3i(%d, %d, %d)" % [coordinate.x, coordinate.z, coordinate.y])
+		parts.append("Vector3(%d, %d, %d)" % [coordinate.x, coordinate.z, coordinate.y])
 	_output.text = "[%s]" % ", ".join(parts)
 
 
