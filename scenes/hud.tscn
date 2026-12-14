@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c1im1hdc5ta5q"]
+
+[ext_resource type="Script" uid="uid://dtoj2ww85u1w5" path="res://scripts/hud.gd" id="1_ahhtf"]
+
+[node name="Hud" type="CanvasLayer" unique_id=172422310 node_paths=PackedStringArray("team_container")]
+script = ExtResource("1_ahhtf")
+team_container = NodePath("CenterContainer/VBoxContainer")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=963399972]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1796041171]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1711713932]
+layout_mode = 2
+text = "Select your team"
+
+[node name="btn_yellow" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2088128091]
+layout_mode = 2
+text = "yellow"
+
+[node name="btn_blue" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2077828456]
+layout_mode = 2
+text = "blue"
+
+[node name="btn_red" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1352935007]
+layout_mode = 2
+text = "red"
+
+[node name="btn_green" type="Button" parent="CenterContainer/VBoxContainer" unique_id=298854023]
+layout_mode = 2
+text = "green"
+
+[node name="btn_throw_dice" type="Button" parent="." unique_id=240641219]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -103.0
+offset_top = -43.0
+offset_right = -13.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "throw dice"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/btn_yellow" to="." method="_on_btn_yellow_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/btn_blue" to="." method="_on_btn_blue_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/btn_red" to="." method="_on_btn_red_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/btn_green" to="." method="_on_btn_green_pressed"]

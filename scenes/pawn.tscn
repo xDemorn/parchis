@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://xwl5vyxrjnxk"]
 
 [ext_resource type="Script" uid="uid://c7tbmkmq3o88m" path="res://scripts/pawn.gd" id="1_bab8k"]
+[ext_resource type="Material" uid="uid://cwed1bdgij2f1" path="res://resources/shaders/pawn_hover.tres" id="2_ccfo0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_06olt"]
 
@@ -34,9 +35,24 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_hbrr7")
 
-[node name="pawn" type="Node3D" unique_id=38987645]
+[sub_resource type="BoxShape3D" id="BoxShape3D_njhdm"]
+size = Vector3(0.51123047, 0.9336548, 0.536499)
+
+[node name="pawn" type="Node3D" unique_id=38987645 node_paths=PackedStringArray("mesh") groups=["pawn"]]
 script = ExtResource("1_bab8k")
+mesh = NodePath("mesh")
+hover_material = ExtResource("2_ccfo0")
 metadata/_custom_type_script = "uid://c7tbmkmq3o88m"
 
 [node name="mesh" type="MeshInstance3D" parent="." unique_id=385462491]
 mesh = SubResource("ArrayMesh_bab8k")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2022974730]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=375191790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0007324219, 0.5059509, -0.008117676)
+shape = SubResource("BoxShape3D_njhdm")
+
+[connection signal="input_event" from="Area3D" to="." method="_on_area_3d_input_event"]
+[connection signal="mouse_entered" from="Area3D" to="." method="_on_area_3d_mouse_entered"]
+[connection signal="mouse_exited" from="Area3D" to="." method="_on_area_3d_mouse_exited"]

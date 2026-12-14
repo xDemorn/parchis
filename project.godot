@@ -11,18 +11,25 @@ config_version=5
 [application]
 
 config/name="parchis"
+config/description="A simple table game brought to a computer to facilitate the ability to play wth friends all over the world."
 run/main_scene="uid://duvb0du6w33n3"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [display]
 
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/at-icons/plugin.cfg", "res://addons/board_builder/plugin.cfg")
+
+[global_group]
+
+pawn=""
 
 [physics]
 

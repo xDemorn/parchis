@@ -11,14 +11,36 @@ enum EColor {
 }
 
 @export var color: EColor = EColor.NotAssigned
-@export var boardPosition: int = -1
+@export var mesh: MeshInstance3D
+@export var hover_material: ShaderMaterial
+
+signal clicked(pawn: Pawn)
 	
 var current_position: Vector3
+var is_on_board: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	current_position = Vector3(-1, -1, -1)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func spawn(new_position: Vector3) -> void:
+	current_position = new_position
+	is_on_board = true
+
+	position = current_position
+
+func move_to(position: Vector3) -> void:
+	print("[pawn.gd] TODO: move_to")
+
+func _on_area_3d_mouse_exited() -> void:
+	mesh.material_overlay = null
+
+func _on_area_3d_mouse_entered() -> void:
+	mesh.material_overlay = hover_material
+
+
+func _on_area_3d_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
+	if event is not InputEventMouseButton or not event.is_pressed() or event.button_index != MOUSE_BUTTON_LEFT:
+		return
+
+	clicked.emit(self)
