@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cwed1bdgij2f1"]
+
+[ext_resource type="Shader" uid="uid://dmyl1dnurymyy" path="res://shaders/pawn_hover.gdshader" id="1_3ll3l"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_3ll3l")
+shader_parameter/glow_color = Color(1, 0.85, 0.2, 1)
+shader_parameter/rim_power = 2.5
+shader_parameter/intensity = 1.0
