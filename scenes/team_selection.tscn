@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bu3adhhxbgi2w"]
+
+[ext_resource type="Script" uid="uid://b4qe3fwrnxeau" path="res://scripts/hud/team_selection.gd" id="1_oie76"]
+
+[node name="TeamSelection" type="CanvasLayer" unique_id=1321543282]
+script = ExtResource("1_oie76")

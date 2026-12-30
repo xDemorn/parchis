@@ -5,10 +5,11 @@
 [sub_resource type="LabelSettings" id="LabelSettings_njhdm"]
 font_size = 24
 
-[node name="Hud" type="CanvasLayer" unique_id=172422310 node_paths=PackedStringArray("team_container", "btn_play")]
+[node name="Hud" type="CanvasLayer" unique_id=172422310 node_paths=PackedStringArray("team_container", "btn_play", "lbl_fps")]
 script = ExtResource("1_ahhtf")
 team_container = NodePath("CenterContainer/VBoxContainer")
 btn_play = NodePath("CenterContainer/VBoxContainer/btn_play")
+lbl_fps = NodePath("fps")
 
 [node name="Label" type="Label" parent="." unique_id=1144624686]
 anchors_preset = 5
@@ -60,7 +61,6 @@ text = "green"
 [node name="check_green" type="CheckButton" parent="CenterContainer/VBoxContainer/HBoxContainer2" unique_id=1337983471]
 layout_mode = 2
 tooltip_text = "Set this team as an active team?"
-button_pressed = true
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=408816478]
 layout_mode = 2
@@ -73,7 +73,6 @@ text = "yellow"
 [node name="check_yellow" type="CheckButton" parent="CenterContainer/VBoxContainer/HBoxContainer3" unique_id=1686126776]
 layout_mode = 2
 tooltip_text = "Set this team as an active team?"
-button_pressed = true
 
 [node name="HBoxContainer4" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=1581710459]
 layout_mode = 2
@@ -86,7 +85,6 @@ text = "blue"
 [node name="check_blue" type="CheckButton" parent="CenterContainer/VBoxContainer/HBoxContainer4" unique_id=371778913]
 layout_mode = 2
 tooltip_text = "Set this team as an active team?"
-button_pressed = true
 
 [node name="HSeparator" type="HSeparator" parent="CenterContainer/VBoxContainer" unique_id=597698219]
 layout_mode = 2
@@ -94,7 +92,7 @@ layout_mode = 2
 [node name="btn_play" type="Button" parent="CenterContainer/VBoxContainer" unique_id=446085783]
 layout_mode = 2
 disabled = true
-text = "PLAY"
+text = "SELECT A TEAM FIRST"
 
 [node name="btn_throw_dice" type="Button" parent="." unique_id=240641219]
 anchors_preset = 3
@@ -108,8 +106,17 @@ offset_right = -13.0
 offset_bottom = -12.0
 grow_horizontal = 0
 grow_vertical = 0
-disabled = true
 text = "throw dice"
+
+[node name="fps" type="Label" parent="." unique_id=540768579]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "144 fps"
+
+[node name="fps_counter" type="Timer" parent="." unique_id=273614817]
+wait_time = 0.5
+autostart = true
+ignore_time_scale = true
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/HBoxContainer/btn_red" to="." method="_on_btn_red_pressed"]
 [connection signal="toggled" from="CenterContainer/VBoxContainer/HBoxContainer/check_red" to="." method="_on_check_red_toggled"]
@@ -121,3 +128,4 @@ text = "throw dice"
 [connection signal="toggled" from="CenterContainer/VBoxContainer/HBoxContainer4/check_blue" to="." method="_on_check_blue_toggled"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/btn_play" to="." method="_on_btn_play_pressed"]
 [connection signal="pressed" from="btn_throw_dice" to="." method="_on_btn_throw_dice_pressed"]
+[connection signal="timeout" from="fps_counter" to="." method="_on_fps_counter_timeout"]

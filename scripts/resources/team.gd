@@ -15,8 +15,7 @@ var team_names: Array[String] = ["red", "green", "yellow", "blue"]
 @export var name: TeamColor = TeamColor.Red
 @export var color: Color
 @export var path: Array[Vector3] = []
-@export_category("Pawn positions")
-@export var spawn_pos: Vector3
+@export_category("Pawn initial positions")
 @export var positions: Array[Vector3] = []
 
 func convert_name() -> String:

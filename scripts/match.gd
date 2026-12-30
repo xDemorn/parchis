@@ -1,6 +1,6 @@
 @icon ("res://addons/at-icons/node/checkerboard.svg")
 extends Node
-class_name BoardController
+class_name Match
 
 @export var rules: GameRules
 @export var pawn_scene: PackedScene
